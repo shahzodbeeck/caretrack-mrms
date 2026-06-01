@@ -1,0 +1,54 @@
+@import "app/styles/abstracts/tokens"
+
+.table
+  width: 100%
+  border-collapse: collapse
+  background: var(--surface)
+  font-size: var(--text-sm)
+
+  thead
+    th
+      position: sticky
+      top: 0
+      z-index: 1
+      background: var(--surface-2)
+      padding: var(--space-3) var(--space-4)
+      text-align: left
+      font-size: var(--text-xs)
+      font-weight: var(--fw-semibold)
+      letter-spacing: 0.04em
+      text-transform: uppercase
+      color: var(--ink-3)
+      border-bottom: 1px solid var(--border)
+      white-space: nowrap
+
+      &:first-child
+        width: 4rem
+        padding-left: var(--space-5)
+      &:last-child
+        padding-right: var(--space-5)
+
+  tbody
+    tr
+      transition: background var(--dur-fast) var(--ease-out)
+      &:hover
+        background: var(--surface-2)
+      &:not(:last-child) td
+        border-bottom: 1px solid var(--border)
+
+    td
+      padding: var(--space-3) var(--space-4)
+      font-size: var(--text-sm)
+      color: var(--ink)
+      vertical-align: middle
+
+      &:first-child
+        padding-left: var(--space-5)
+        color: var(--ink-3)
+        font-variant-numeric: tabular-nums
+      &:last-child
+        padding-right: var(--space-5)
+
+      i
+        cursor: pointer
+        transition: color var(--dur-fast) var(--ease-out)

@@ -1,0 +1,36 @@
+@import "app/styles/abstracts/tokens"
+
+.tableBox
+  width: 100%
+  display: flex
+  gap: var(--space-5)
+  flex-direction: column
+
+  &__header
+    width: 100%
+    display: flex
+    justify-content: space-between
+    align-items: flex-end
+    gap: var(--space-4)
+    flex-wrap: wrap
+
+  &__title
+    font-size: var(--text-xl)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.02em
+
+  &__sub
+    margin-top: 0.2rem
+    font-size: var(--text-sm)
+    color: var(--ink-3)
+
+  &__header__buttonPanel
+    display: flex
+    gap: var(--space-3)
+
+  &__table
+    background: var(--surface)
+    border: 1px solid var(--border)
+    border-radius: var(--r-lg)
+    box-shadow: var(--shadow-sm)
+    overflow: hidden

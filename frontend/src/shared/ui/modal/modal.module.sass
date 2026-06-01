@@ -1,0 +1,72 @@
+@import "app/styles/abstracts/tokens"
+
+.modal
+  position: fixed
+  inset: 0
+  z-index: var(--z-modal)
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: var(--space-5)
+  background: rgba(8, 16, 18, 0.55)
+  animation: backdropIn var(--dur) var(--ease-out)
+
+  &__inner
+    width: 100%
+    max-width: 46rem
+    max-height: 90vh
+    overflow-y: auto
+    padding: var(--space-6)
+    background: var(--surface)
+    border-radius: var(--r-lg)
+    box-shadow: var(--shadow-lg)
+    position: relative
+    // modals stay centered-origin (Emil); never scale from 0
+    animation: modalIn var(--dur-slow) var(--ease-out)
+
+    &_header
+      display: flex
+      align-items: center
+      justify-content: space-between
+      gap: var(--space-4)
+      margin-bottom: var(--space-5)
+      h1
+        font-size: var(--text-lg)
+        font-weight: var(--fw-semibold)
+        letter-spacing: -0.02em
+        color: var(--ink)
+
+    &_body
+      display: flex
+      flex-direction: column
+
+  &__close
+    display: grid
+    place-items: center
+    width: 3.2rem
+    height: 3.2rem
+    flex-shrink: 0
+    border-radius: var(--r-md)
+    font-size: 1.6rem
+    color: var(--ink-3)
+    cursor: pointer
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)
+    &:hover
+      background: var(--surface-2)
+      color: var(--ink)
+    &:active
+      transform: scale(0.94)
+
+@keyframes backdropIn
+  from
+    opacity: 0
+  to
+    opacity: 1
+
+@keyframes modalIn
+  from
+    opacity: 0
+    transform: translateY(8px) scale(0.97)
+  to
+    opacity: 1
+    transform: translateY(0) scale(1)

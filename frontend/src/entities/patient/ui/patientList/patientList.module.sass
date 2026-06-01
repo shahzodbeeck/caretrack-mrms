@@ -1,0 +1,47 @@
+@import "app/styles/abstracts/tokens"
+
+.item
+  display: flex
+  align-items: center
+  gap: var(--space-3)
+
+  &__avatar
+    flex-shrink: 0
+    display: grid
+    place-items: center
+    width: 3.8rem
+    height: 3.8rem
+    border-radius: var(--r-pill)
+    background: var(--accent-soft)
+    color: var(--accent-ink)
+    font-size: var(--text-sm)
+    font-weight: var(--fw-semibold)
+
+  &__info
+    display: flex
+    flex-direction: column
+    gap: 0.1rem
+    h3
+      font-size: var(--text-base)
+      font-weight: var(--fw-semibold)
+      color: var(--ink)
+    p
+      font-size: var(--text-xs)
+      color: var(--ink-3)
+      font-family: var(--font-mono)
+
+.check
+  display: inline-grid
+  place-items: center
+  width: 3rem
+  height: 3rem
+  background: var(--success-bg)
+  border-radius: var(--r-md)
+  i
+    color: var(--success)
+    font-size: 1.4rem
+
+.red
+  i
+    color: var(--danger) !important
+  background: var(--danger-bg) !important

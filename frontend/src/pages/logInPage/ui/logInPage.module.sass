@@ -1,0 +1,140 @@
+@import "app/styles/abstracts/tokens"
+
+.auth
+  width: 100%
+  min-height: 100vh
+  display: grid
+  grid-template-columns: 1.05fr 1fr
+
+  @media (max-width: 860px)
+    grid-template-columns: 1fr
+
+  // ---- Left: brand panel (second neutral, dark slate) ----
+  &__brand
+    position: relative
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    padding: var(--space-10) var(--space-8)
+    background: var(--sidebar-bg)
+    color: var(--sidebar-ink)
+    overflow: hidden
+
+    &::after
+      content: ""
+      position: absolute
+      width: 46rem
+      height: 46rem
+      right: -16rem
+      bottom: -20rem
+      border-radius: 50%
+      background: radial-gradient(circle, rgba(11,141,147,0.22), transparent 62%)
+      pointer-events: none
+
+    @media (max-width: 860px)
+      display: none
+
+  &__brandTop
+    display: flex
+    align-items: center
+    gap: var(--space-3)
+    position: relative
+    z-index: 1
+
+  &__mark
+    display: grid
+    place-items: center
+    width: 4rem
+    height: 4rem
+    border-radius: var(--r-md)
+    background: var(--accent-strong)
+    color: #fff
+    font-size: 1.8rem
+
+  &__wordmark
+    font-size: var(--text-lg)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.02em
+    color: #fff
+
+  &__brandBody
+    position: relative
+    z-index: 1
+    max-width: 42rem
+
+  &__brandTitle
+    font-size: var(--text-2xl)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.03em
+    color: #fff
+    line-height: 1.1
+
+  &__brandText
+    margin-top: var(--space-4)
+    font-size: var(--text-md)
+    line-height: 1.55
+    color: var(--sidebar-ink-muted)
+
+  &__brandFoot
+    position: relative
+    z-index: 1
+    font-size: var(--text-sm)
+    color: var(--sidebar-ink-muted)
+    font-family: var(--font-mono)
+    letter-spacing: 0.02em
+
+  // ---- Right: form panel ----
+  &__panel
+    display: grid
+    place-items: center
+    padding: var(--space-8)
+    background: var(--surface)
+
+  &__form
+    width: 100%
+    max-width: 36rem
+    animation: authIn var(--dur-slow) var(--ease-out) both
+
+  &__title
+    font-size: var(--text-xl)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.02em
+
+  &__sub
+    margin-top: var(--space-2)
+    color: var(--ink-3)
+    font-size: var(--text-base)
+
+  &__formInner
+    margin-top: var(--space-6)
+    display: flex
+    flex-direction: column
+    gap: var(--space-4)
+
+  &__btn
+    width: 100%
+    height: 4.4rem
+    margin-top: var(--space-2)
+
+  &__hint
+    margin-top: var(--space-6)
+    padding-top: var(--space-4)
+    border-top: 1px solid var(--border)
+    display: flex
+    flex-wrap: wrap
+    gap: var(--space-2) var(--space-5)
+    font-size: var(--text-sm)
+    color: var(--ink-3)
+    font-family: var(--font-mono)
+    b
+      color: var(--ink-2)
+      font-weight: var(--fw-semibold)
+      margin-right: var(--space-1)
+
+@keyframes authIn
+  from
+    opacity: 0
+    transform: translateY(8px)
+  to
+    opacity: 1
+    transform: translateY(0)

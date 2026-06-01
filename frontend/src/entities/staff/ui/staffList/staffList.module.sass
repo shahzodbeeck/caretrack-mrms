@@ -1,0 +1,51 @@
+@import "app/styles/abstracts/tokens"
+
+.staffList
+  overflow-y: auto
+
+  .profile
+    display: flex
+    align-items: center
+    gap: var(--space-3)
+
+    &__avatar
+      flex-shrink: 0
+      display: grid
+      place-items: center
+      width: 3.8rem
+      height: 3.8rem
+      border-radius: var(--r-pill)
+      background: var(--accent-soft)
+      color: var(--accent-ink)
+      font-size: var(--text-sm)
+      font-weight: var(--fw-semibold)
+
+    &__info
+      display: flex
+      flex-direction: column
+      gap: 0.1rem
+
+    &__title
+      font-size: var(--text-base)
+      font-weight: var(--fw-semibold)
+      color: var(--ink)
+
+    &__job
+      font-size: var(--text-xs)
+      font-weight: var(--fw-medium)
+      color: var(--accent-ink)
+      text-transform: capitalize
+
+.delete
+  display: inline-grid
+  place-items: center
+  width: 3.2rem
+  height: 3.2rem
+  border-radius: var(--r-md)
+  color: var(--ink-3)
+  font-size: 1.4rem
+  cursor: pointer
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)
+  &:hover
+    background: var(--danger-bg)
+    color: var(--danger)

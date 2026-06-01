@@ -1,0 +1,113 @@
+// ============================================================
+// CareTrack MRMS — design tokens
+// Product register: restrained color, one locked teal accent,
+// cool tinted neutrals, dark sidebar as the second neutral layer.
+// NOTE: never put trailing // comments on a custom-property line —
+// SASS keeps them as raw value text and breaks the color.
+// ============================================================
+
+\:root
+  // Surfaces (cool, slightly teal-tinted neutrals; not cream)
+  --bg: #eef2f3
+  --surface: #ffffff
+  --surface-2: #f4f7f8
+  --surface-3: #eaeff1
+  --border: #e0e6e8
+  --border-strong: #c8d2d5
+
+  // Ink (text) — all pass >=4.5:1 on --surface
+  --ink: #0f1c1f
+  --ink-2: #3c4b4f
+  --ink-3: #5f7176
+  --ink-on-accent: #ffffff
+
+  // Sidebar (second neutral layer: deep slate-teal)
+  --sidebar-bg: #0e1a1d
+  --sidebar-surface: #17272b
+  --sidebar-ink: #cdd9dc
+  --sidebar-ink-muted: #7f9399
+  --sidebar-border: #22343a
+
+  // Accent (teal brand, preserved; deepened for text contrast)
+  --accent: #0b8d93
+  --accent-strong: #0a6f74
+  --accent-stronger: #095a5f
+  --accent-soft: #e2f1f1
+  --accent-ink: #075055
+
+  // Semantic states
+  --success: #15803d
+  --success-bg: #dcfce7
+  --warning: #b45309
+  --warning-bg: #fdeec9
+  --danger: #be123c
+  --danger-bg: #ffe1e6
+  --info: #0e7490
+  --info-bg: #cff0f6
+  --focus-ring: rgba(11, 141, 147, 0.4)
+
+  // Severity ramp (sequential: calm -> alarm)
+  --sev-mild-bg: #dcfce7
+  --sev-mild-ink: #166534
+  --sev-moderate-bg: #fde7c9
+  --sev-moderate-ink: #92500e
+  --sev-severe-bg: #ffe0d4
+  --sev-severe-ink: #9a3412
+  --sev-critical-bg: #be123c
+  --sev-critical-ink: #ffffff
+
+  // Typography
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace
+
+  // fixed rem scale (html base = 10px), tighter ratio (product)
+  --text-xs: 1.1rem
+  --text-sm: 1.25rem
+  --text-base: 1.4rem
+  --text-md: 1.6rem
+  --text-lg: 2rem
+  --text-xl: 2.4rem
+  --text-2xl: 3.2rem
+
+  --fw-regular: 400
+  --fw-medium: 500
+  --fw-semibold: 600
+  --fw-bold: 700
+
+  // Spacing scale
+  --space-1: 0.4rem
+  --space-2: 0.8rem
+  --space-3: 1.2rem
+  --space-4: 1.6rem
+  --space-5: 2rem
+  --space-6: 2.4rem
+  --space-8: 3.2rem
+  --space-10: 4rem
+  --space-12: 4.8rem
+
+  // Radii (cards 10-14px; pills for tags)
+  --r-sm: 0.6rem
+  --r-md: 1rem
+  --r-lg: 1.4rem
+  --r-pill: 999px
+
+  // Shadows (subtle; never paired w/ a 1px border as decoration)
+  --shadow-sm: 0 1px 2px rgba(15, 28, 31, 0.06)
+  --shadow-md: 0 4px 14px rgba(15, 28, 31, 0.08)
+  --shadow-lg: 0 16px 40px rgba(15, 28, 31, 0.14)
+
+  // Semantic z-index scale
+  --z-base: 1
+  --z-dropdown: 1000
+  --z-sticky: 1100
+  --z-modal-backdrop: 1200
+  --z-modal: 1300
+  --z-toast: 1400
+  --z-tooltip: 1500
+
+  // Motion (Emil curves; product timings 120-240ms)
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1)
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)
+  --dur-fast: 120ms
+  --dur: 180ms
+  --dur-slow: 240ms

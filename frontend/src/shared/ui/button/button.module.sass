@@ -1,0 +1,55 @@
+@import "app/styles/abstracts/tokens"
+
+.button
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: var(--space-2)
+  height: 4rem
+  padding: 0 var(--space-4)
+  border: none
+  border-radius: var(--r-md)
+  outline: none
+  font-size: var(--text-base)
+  font-weight: var(--fw-semibold)
+  letter-spacing: -0.01em
+  white-space: nowrap
+  cursor: pointer
+  color: var(--ink-on-accent)
+  background: var(--accent-strong)
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)
+
+  &:hover
+    background: var(--accent-stronger)
+
+  // Emil: pressable elements must feel responsive
+  &:active
+    transform: scale(0.97)
+
+  &:focus-visible
+    box-shadow: 0 0 0 3px var(--focus-ring)
+
+  &:disabled
+    opacity: 0.45
+    cursor: not-allowed
+    transform: none
+
+.simple
+  background: var(--accent-strong)
+  &:hover
+    background: var(--accent-stronger)
+
+.success
+  background: var(--success)
+  &:hover
+    background: #126b33
+
+.warning
+  background: var(--warning)
+  &:hover
+    background: #964507
+
+.danger
+  background: var(--danger)
+  &:hover
+    background: #9f0f33

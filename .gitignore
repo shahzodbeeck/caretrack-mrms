@@ -1,0 +1,40 @@
+# ───── Dependencies ─────
+node_modules/
+**/node_modules/
+
+# ───── Builds ─────
+build/
+dist/
+**/build/
+**/dist/
+*.tsbuildinfo
+
+# ───── Environment / secrets ─────
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# ───── Python (legacy Django backend, replaced by backend-express) ─────
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/db_data/
+
+# Legacy Django backend — kept locally, not part of the deployed product
+/backend/
+
+# ───── Assignment materials (report, wireframes, evidence) — not source code ─────
+/assignment/
+
+# ───── Editor / OS / tooling ─────
+.DS_Store
+*.log
+.idea/
+.vscode/
+.claude/
+.claude-*/
+
+# ───── Prisma ─────
+**/prisma/*.db

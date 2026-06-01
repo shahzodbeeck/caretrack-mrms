@@ -1,0 +1,45 @@
+@import "app/styles/abstracts/tokens"
+
+.header
+  width: 100%
+  display: flex
+  justify-content: space-between
+  align-items: flex-end
+  gap: var(--space-4)
+  flex-wrap: wrap
+
+  &__title
+    font-size: var(--text-xl)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.02em
+
+  &__sub
+    margin-top: 0.2rem
+    font-size: var(--text-sm)
+    color: var(--ink-3)
+
+  &__filter
+    display: flex
+    gap: var(--space-2)
+
+  &__chip
+    padding: var(--space-2) var(--space-4)
+    border: 1px solid var(--border-strong)
+    border-radius: var(--r-pill)
+    background: var(--surface)
+    color: var(--ink-2)
+    font-size: var(--text-sm)
+    font-weight: var(--fw-medium)
+    cursor: pointer
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out)
+
+    &:hover
+      border-color: var(--ink-3)
+
+    &:active
+      transform: scale(0.97)
+
+    &_active
+      background: var(--accent-strong)
+      border-color: var(--accent-strong)
+      color: #fff

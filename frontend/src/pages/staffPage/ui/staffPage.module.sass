@@ -1,0 +1,30 @@
+@import "app/styles/abstracts/tokens"
+
+.staffPage
+  display: flex
+  flex-direction: column
+  gap: var(--space-5)
+
+  &__header
+    display: flex
+    justify-content: space-between
+    align-items: flex-end
+    gap: var(--space-4)
+    flex-wrap: wrap
+
+  &__title
+    font-size: var(--text-xl)
+    font-weight: var(--fw-semibold)
+    letter-spacing: -0.02em
+
+  &__sub
+    margin-top: 0.2rem
+    font-size: var(--text-sm)
+    color: var(--ink-3)
+
+  &__card
+    background: var(--surface)
+    border: 1px solid var(--border)
+    border-radius: var(--r-lg)
+    box-shadow: var(--shadow-sm)
+    overflow: hidden

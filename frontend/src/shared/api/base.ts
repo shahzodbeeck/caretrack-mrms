@@ -1,7 +1,8 @@
-// export const API_URL_DOC = `http://26.12.122.72:8000/`
-// export const API_URL_DOC = `http://176.221.28.164/`
-export const API_URL_DOC = `http://localhost:8000`
-export const API_URL: string = `${API_URL_DOC}/api/`
+// API base is configurable at build time:
+//   dev (default)      -> http://localhost:8000/api/
+//   docker/production  -> REACT_APP_API_URL=/api/  (same origin, proxied by nginx)
+export const API_URL_DOC = process.env.REACT_APP_API_URL_DOC ?? `http://localhost:8000`
+export const API_URL: string = process.env.REACT_APP_API_URL ?? `${API_URL_DOC}/api/`
 
 
 // export const API_URL_DOC = `/`

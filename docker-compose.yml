@@ -1,0 +1,60 @@
+name: caretrack-mrms
+
+# ─────────────────────────────────────────────────────────────
+# Ports 80, 443 and 5432 are already busy on the server, so:
+#   • db and backend are INTERNAL only (no host ports)
+#   • only `web` publishes a port, on 127.0.0.1:${WEB_PORT} (default 8090)
+#   • your existing reverse proxy (the one on 443) forwards
+#     medicen.shahzod.app  ->  127.0.0.1:8090   (see deploy/medicen.shahzod.app.conf)
+# ─────────────────────────────────────────────────────────────
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_DB: ${DB_NAME:-mrms}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [mrms]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-mrms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend-express
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://${DB_USER:-postgres}:${DB_PASSWORD:-changeme}@db:5432/${DB_NAME:-mrms}?schema=public"
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret}
+      PORT: "8000"
+      ACCESS_TOKEN_LIFETIME_MIN: "60"
+      REFRESH_TOKEN_LIFETIME_DAYS: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"            # internal only — reached via the web container
+    networks: [mrms]
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_API_URL: /api/      # same-origin; nginx proxies /api -> backend
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8090}:80"   # bound to localhost; the server proxy fronts it
+    networks: [mrms]
+
+volumes:
+  pgdata:
+
+networks:
+  mrms:
+    driver: bridge

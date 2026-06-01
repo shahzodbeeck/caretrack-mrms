@@ -13,14 +13,17 @@ import {
 // Mounted at /api/doctors
 const router = Router();
 
-router.use(requireAuth, adminOrReadOnlyClinician);
+router.use(requireAuth);
 
+// Reads: any authenticated user (needed for dropdowns, dashboards, reception)
 router.get("/", listDoctors);
-router.post("/", createDoctor);
 router.get("/:id/patients/", doctorPatients);
 router.get("/:id/", retrieveDoctor);
-router.patch("/:id/", updateDoctor);
-router.put("/:id/", updateDoctor);
-router.delete("/:id/", deleteDoctor);
+
+// Writes: admin full; clinician/doctor blocked from create & delete
+router.post("/", adminOrReadOnlyClinician, createDoctor);
+router.patch("/:id/", adminOrReadOnlyClinician, updateDoctor);
+router.put("/:id/", adminOrReadOnlyClinician, updateDoctor);
+router.delete("/:id/", adminOrReadOnlyClinician, deleteDoctor);
 
 export default router;

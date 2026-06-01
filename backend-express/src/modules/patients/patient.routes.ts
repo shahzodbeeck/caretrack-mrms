@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { requireAuth } from "../../middleware/auth";
-import { requireAdmin } from "../../middleware/permissions";
+import { requireAdmin, requireAdminOrReception } from "../../middleware/permissions";
 import {
+  createPatient,
   deletePatient,
   listPatients,
   listPatientsMinimal,
@@ -19,6 +20,7 @@ router.delete("/delete/:id/", requireAdmin, deletePatient);
 router.get("/profile/:id/", retrievePatientProfile);
 router.patch("/profile/:id/", updatePatientProfile);
 router.put("/profile/:id/", updatePatientProfile);
+router.post("/", requireAdminOrReception, createPatient);
 router.get("/", listPatientsMinimal);
 
 export default router;

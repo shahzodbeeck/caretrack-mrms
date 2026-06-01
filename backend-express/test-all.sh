@@ -65,7 +65,7 @@ ok "profile PATCH updates blood_group" "III" "$(curl -s -X PATCH "$BASE/user/pat
 echo "===== STAFF (CRUD) ====="
 ok "staff list -> 200" "200" "$(code "$BASE/user/staff/crud/get_list/" -H "$AH")"
 ok "staff list paginated" "True" "$(curl -s "$BASE/user/staff/crud/get_list/" -H "$AH" | jq_field "'results' in d")"
-ok "staff count = 35" "35" "$(curl -s "$BASE/user/staff/crud/get_list/" -H "$AH" | jq_field "d['count']")"
+ok "staff count = 36" "36" "$(curl -s "$BASE/user/staff/crud/get_list/" -H "$AH" | jq_field "d['count']")"
 JOBID=$(curl -s "$BASE/job_info/job_get/job_list/" -H "$AH" | jq_field "[j for j in d['results'] if j['name']=='nurse'][0]['id']")
 NEWSTAFF=$(curl -s -X POST "$BASE/user/staff/crud/create/" -H "$AH" -H "$JSON" -d "{\"name\":\"Test\",\"surname\":\"Staff\",\"username\":\"teststaff_$RANDOM\",\"phone_number\":\"+998\",\"jobs\":[{\"id\":$JOBID}]}")
 SID=$(echo "$NEWSTAFF" | jq_field "d['id']")
@@ -100,6 +100,21 @@ ok "clinician creates staff -> 403 (admin only)" "403" "$(code -X POST "$BASE/us
 ok "doctor reads patients -> 200" "200" "$(code "$BASE/user/patient/list/" -H "$DH")"
 ok "doctor creates diagnosis -> 403" "403" "$(code -X POST "$BASE/diseases/" -H "$DH" -H "$JSON" -d '{"icd_code":"X","name":"Y","severity":"mild","patient":'"$PID"'}')"
 ok "doctor deletes patient -> 403 (admin only)" "403" "$(code -X DELETE "$BASE/user/patient/delete/$PID/" -H "$DH")"
+
+echo "===== PATIENT REGISTRATION (reception) ====="
+RTOKEN=$(tok '{"username":"reception","password":"reception123"}')
+RH="Authorization: Bearer $RTOKEN"
+ok "reception login returns token" "1" "$([ -n "$RTOKEN" ] && echo 1 || echo 0)"
+ok "reception role correct" "reception" "$(curl -s -X POST "$BASE/token/" -H "$JSON" -d '{"username":"reception","password":"reception123"}' | jq_field "d['role']")"
+ok "reception reads doctors (dropdown) -> 200" "200" "$(code "$BASE/doctors/" -H "$RH")"
+RDID=$(curl -s "$BASE/doctors/" -H "$RH" | jq_field "d['results'][0]['id']")
+NEWPAT=$(curl -s -X POST "$BASE/user/patient/" -H "$RH" -H "$JSON" -d "{\"name\":\"Reg\",\"surname\":\"Test\",\"phone_number\":\"+998\",\"sex\":\"Erkak\",\"assigned_doctor\":$RDID}")
+NPID=$(echo "$NEWPAT" | jq_field "d['id']")
+ok "reception registers a patient -> id" "1" "$([ -n "$NPID" ] && echo 1 || echo 0)"
+ok "registered patient has the assigned doctor" "True" "$(echo "$NEWPAT" | jq_field "d.get('assigned_doctor_name') is not None")"
+ok "clinician cannot register a patient -> 403" "403" "$(code -X POST "$BASE/user/patient/" -H "$CH" -H "$JSON" -d '{"name":"X","surname":"Y"}')"
+ok "doctor cannot register a patient -> 403" "403" "$(code -X POST "$BASE/user/patient/" -H "$DH" -H "$JSON" -d '{"name":"X","surname":"Y"}')"
+curl -s -o /dev/null -X DELETE "$BASE/user/patient/delete/$NPID/" -H "$AH"   # cleanup
 
 echo ""
 echo "=================================================="

@@ -124,7 +124,15 @@ async function main() {
       userJobs: { create: [{ jobId: jobs["clinician"].id }] },
     },
   });
-  console.log("Created admin / clinician accounts.");
+  await prisma.user.create({
+    data: {
+      username: "reception", password: hash("reception123"), name: "Front", surname: "Desk",
+      phoneNumber: faker.phone.number(), sex: "Ayol", branchId: branches[0].id, isStaff: true,
+      userId: BigInt(randInt(10000000, 99999999)),
+      userJobs: { create: [{ jobId: jobs["reception"].id }] },
+    },
+  });
+  console.log("Created admin / clinician / reception accounts.");
 
   // 5b. A login account for every doctor (so doctors can sign in). role = doctor.
   //     Known demo account: doctor / doctor123

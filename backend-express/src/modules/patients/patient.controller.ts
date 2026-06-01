@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { matchesSearch, paginate } from "../../utils/helpers";
 import { asyncHandler } from "../../middleware/error";
+import { hashPassword } from "../../utils/password";
 import {
   patientListInclude,
   patientProfileInclude,
@@ -92,6 +93,43 @@ export const updatePatientProfile = asyncHandler(async (req: Request, res: Respo
   });
   if (!patient) return res.status(404).json({ detail: "Not found." });
   res.json(toPatientProfile(patient));
+});
+
+/** POST /api/user/patient/ — register a new patient (admin or reception) */
+export const createPatient = asyncHandler(async (req: Request, res: Response) => {
+  const b = req.body ?? {};
+  if (!b.name || !b.surname) {
+    return res.status(400).json({ detail: "name and surname are required." });
+  }
+
+  const patientJob = await prisma.job.findFirst({ where: { name: "patient" } });
+  const username = `patient_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+  const password = await hashPassword("patient123");
+
+  const patient = await prisma.user.create({
+    data: {
+      username,
+      password,
+      name: b.name,
+      surname: b.surname,
+      phoneNumber: b.phone_number ?? "",
+      birthDate: b.birth_date ? new Date(b.birth_date) : null,
+      sex: b.sex ?? "",
+      address: b.address ?? "",
+      bloodGroup: b.blood_group ?? "",
+      bloodType: b.blood_type ?? "",
+      weight: b.weight ? Number(b.weight) : 0,
+      height: b.height ? Number(b.height) : 0,
+      branchId: b.branch ? Number(b.branch) : req.user?.branchId ?? null,
+      assignedDoctorId: b.assigned_doctor ? Number(b.assigned_doctor) : null,
+      isStaff: false,
+      userId: BigInt(Math.floor(Math.random() * 90000000) + 10000000),
+      userJobs: patientJob ? { create: [{ jobId: patientJob.id }] } : undefined,
+    },
+    include: patientListInclude,
+  });
+
+  res.status(201).json(toPatientList(patient));
 });
 
 /** DELETE /api/user/patient/delete/:id/ — soft delete */

@@ -21,7 +21,7 @@ export const menuConfig: MenuItem[] = [
         to: "patient",
         icon: "fa-solid fa-hospital-user",
         label: "Patients",
-        roles: [ROLES.admin, ROLES.mainAdmin, ROLES.operator, ROLES.clinician, ROLES.doctor],
+        roles: [ROLES.admin, ROLES.mainAdmin, ROLES.operator, ROLES.clinician, ROLES.doctor, ROLES.reception],
         group: "main",
     },
     {
